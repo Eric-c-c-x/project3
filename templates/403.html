@@ -1,0 +1,16 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}403 · 无权编辑 · Blog{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <p class="error-code">403</p>
+    <p class="eyebrow">PERMISSION DENIED</p>
+    <h1>这篇文章不属于你</h1>
+    <p>只有文章的作者才能编辑它。你可以回到首页，阅读其他人的文章。</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="{% url 'blogs:post_list' %}">返回首页</a>
+        <a class="button button-ghost" href="{% url 'blogs:new_post' %}">写自己的文章</a>
+    </div>
+</section>
+{% endblock %}

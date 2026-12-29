@@ -1,0 +1,81 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}Blog · 记录与分享{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">A SMALL PLACE FOR BIG IDEAS</p>
+        <h1>安静地写，<br><em>认真地生活。</em></h1>
+        <p class="hero-lead">
+            这里收集日常里的观察、阅读后的思考，以及那些值得被写下来的瞬间。
+            每一篇文章，都是一次与自己的对话。
+        </p>
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a class="button button-primary" href="{% url 'blogs:new_post' %}">写一篇文章</a>
+                <a class="button button-ghost" href="#latest">看看最新文章</a>
+            {% else %}
+                <a class="button button-primary" href="{% url 'register' %}">加入写作</a>
+                <a class="button button-ghost" href="{% url 'login' %}">登录</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <aside class="hero-note">
+        <p class="note-label">FIELD NOTES · 2026</p>
+        <blockquote>“写作不是记录已经想清楚的事，<br>而是想清楚的过程。”</blockquote>
+        <div class="note-rule"></div>
+        <dl class="note-stats">
+            <div>
+                <dt>已发布</dt>
+                <dd>{{ posts|length }}</dd>
+            </div>
+            <div>
+                <dt>写作空间</dt>
+                <dd>∞</dd>
+            </div>
+        </dl>
+        <a class="note-link" href="#latest">浏览文章 <span aria-hidden="true">→</span></a>
+    </aside>
+</section>
+
+<section class="section-head" id="latest">
+    <div>
+        <p class="eyebrow">LATEST STORIES</p>
+        <h2>最新文章</h2>
+    </div>
+    <p class="section-meta">按发布时间从新到旧排列</p>
+</section>
+
+{% if posts %}
+    <section class="post-grid" aria-label="文章列表">
+        {% for post in posts %}
+            <article class="post-card{% if forloop.first %} featured{% endif %}">
+                <div class="post-card-top">
+                    <span class="post-index">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="post-date">{{ post.date_added|date:"Y年m月d日" }}</span>
+                </div>
+                <h3><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></h3>
+                <p class="post-excerpt">{{ post.text|truncatechars:150 }}</p>
+                <div class="post-card-footer">
+                    <span class="author">
+                        <span class="avatar">{{ post.author.username|slice:":1"|upper }}</span>
+                        {{ post.author.username }}
+                    </span>
+                    <a class="read-more" href="{% url 'blogs:post_detail' post.pk %}">阅读全文 <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% else %}
+    <section class="empty-state">
+        <p class="empty-mark">“</p>
+        <h2>还没有文章</h2>
+        <p>注册一个账号，写下第一篇文章吧。</p>
+        {% if not user.is_authenticated %}
+            <a class="button button-primary" href="{% url 'register' %}">开始写字</a>
+        {% endif %}
+    </section>
+{% endif %}
+{% endblock %}

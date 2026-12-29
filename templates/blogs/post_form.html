@@ -1,0 +1,39 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ page_title }} · Blog{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-heading">
+        <p class="eyebrow">WRITE SOMETHING</p>
+        <h1>{{ page_title }}</h1>
+        <p>把此刻的想法写下来，发布后会出现在首页。</p>
+    </div>
+
+    <div class="form-card">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="errorlist">
+                            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button type="submit" class="button button-primary">{{ submit_text }}</button>
+                {% if post %}
+                    <a class="button button-ghost" href="{% url 'blogs:post_detail' post.pk %}">取消</a>
+                {% else %}
+                    <a class="button button-ghost" href="{% url 'blogs:post_list' %}">取消</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

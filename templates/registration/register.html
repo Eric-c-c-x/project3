@@ -1,0 +1,38 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}注册 · Blog{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <aside class="auth-note">
+        <p class="eyebrow">START WRITING</p>
+        <blockquote>“每个人，<br>都有自己的句子。”</blockquote>
+        <p>创建一个账号，拥有属于自己的写作空间。发布文章后，它会带着你的名字出现在首页。</p>
+    </aside>
+    <div class="auth-card">
+        <p class="eyebrow">JOIN THE WRITING</p>
+        <h1>注册账号</h1>
+        <p class="auth-lead">创建账号后即可发布文章，并编辑自己的文章。</p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="helptext">{{ field.help_text|safe }}</div>{% endif %}
+                    {% if field.errors %}
+                        <ul class="errorlist">
+                            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="button button-primary button-block">注册并登录</button>
+        </form>
+
+        <p class="auth-switch">已有账号？<a href="{% url 'login' %}">直接登录</a></p>
+    </div>
+</section>
+{% endblock %}

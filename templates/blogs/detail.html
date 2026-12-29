@@ -1,0 +1,39 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }} · Blog{% endblock %}
+
+{% block content %}
+<article class="article">
+    <a class="back-link" href="{% url 'blogs:post_list' %}"><span aria-hidden="true">←</span> 返回首页</a>
+    <header class="article-header">
+        <p class="eyebrow">ESSAY · {{ post.date_added|date:"Y.m.d" }}</p>
+        <h1>{{ post.title }}</h1>
+        <div class="article-meta">
+            <span class="author">
+                <span class="avatar">{{ post.author.username|slice:":1"|upper }}</span>
+                <span>
+                    <strong>{{ post.author.username }}</strong>
+                    <small>{{ post.date_added|date:"Y年m月d日 H:i" }}</small>
+                </span>
+            </span>
+            {% if user == post.author %}
+                <a class="button button-soft" href="{% url 'blogs:edit_post' post.pk %}">编辑文章</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="article-rule"></div>
+    <div class="article-body">
+        {{ post.text|linebreaks }}
+    </div>
+
+    <footer class="article-footer">
+        <span>感谢阅读。</span>
+        {% if user.is_authenticated and user == post.author %}
+            <a class="read-more" href="{% url 'blogs:edit_post' post.pk %}">修改这篇文章 <span aria-hidden="true">→</span></a>
+        {% else %}
+            <a class="read-more" href="{% url 'blogs:post_list' %}">阅读更多文章 <span aria-hidden="true">→</span></a>
+        {% endif %}
+    </footer>
+</article>
+{% endblock %}
